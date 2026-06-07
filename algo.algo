@@ -1,0 +1,39 @@
+ALGORITHME Analyse_Phrase
+VARIABLES
+    ch : CARACTERE
+    nb_caracteres : ENTIER <- 0
+    nb_mots : ENTIER <- 0
+    nb_voyelles : ENTIER <- 0
+    
+DEBUT
+    ECRIRE("Entrez la phrase caractère par caractère (terminez par un point) :")
+    
+    LIRE(ch)
+    
+    TANT_QUE (ch <> '.') FAIRE
+        
+        nb_caracteres <- nb_caracteres + 1
+        
+        SI (ch = 'a' OU ch = 'e' OU ch = 'i' OU ch = 'o' OU ch = 'u' OU ch = 'y' OU
+            ch = 'A' OU ch = 'E' OU ch = 'I' OU ch = 'O' OU ch = 'U' OU ch = 'Y') ALORS
+            nb_voyelles <- nb_voyelles + 1
+        FIN_SI
+        
+        SI (ch = ' ') ALORS
+            nb_mots <- nb_mots + 1
+        FIN_SI
+        
+        LIRE(ch)
+        
+    FIN_TANT_QUE
+    
+    nb_caracteres <- nb_caracteres + 1
+    
+    SI (nb_caracteres > 1) ALORS
+        nb_mots <- nb_mots + 1
+    FIN_SI
+
+    ECRIRE("Longueur de la phrase : ", nb_caracteres)
+    ECRIRE("Nombre de mots : ", nb_mots)
+    ECRIRE("Nombre de voyelles : ", nb_voyelles)
+FIN
